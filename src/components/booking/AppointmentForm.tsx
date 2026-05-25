@@ -54,7 +54,13 @@ export function AppointmentForm({ initialConcern = "" }: AppointmentFormProps) {
   useEffect(() => {
     let active = true;
     fetch("/api/doctors", { cache: "no-store" })
-      .then((response) => response.json())
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || "Could not load doctors.");
+        }
+        return data;
+      })
       .then((data) => {
         if (!active) {
           return;
@@ -62,7 +68,13 @@ export function AppointmentForm({ initialConcern = "" }: AppointmentFormProps) {
         setDoctors(data.doctors || []);
         setDoctorId(data.doctors?.[0]?.id || "");
       })
-      .catch(() => setError("Could not load doctors. Please try again."));
+      .catch((requestError) =>
+        setError(
+          requestError instanceof Error
+            ? requestError.message
+            : "Could not load doctors. Please try again."
+        )
+      );
     return () => {
       active = false;
     };

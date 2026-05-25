@@ -55,7 +55,7 @@ export async function GET(request: Request) {
 
     if (format === "pdf") {
       const buffer = await pdfBuffer(appointments, date || "all");
-      const body = buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength);
+      const body = new Uint8Array(buffer);
       return new NextResponse(body, {
         headers: {
           "Content-Type": "application/pdf",

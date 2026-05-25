@@ -16,7 +16,7 @@ const userSchema = new Schema<UserDocument>(
   {
     name: { type: String, required: true, trim: true },
     phone: { type: String, required: true, trim: true },
-    normalizedPhone: { type: String, required: true, trim: true, index: true },
+    normalizedPhone: { type: String, required: true, trim: true },
     age: Number,
     gender: {
       type: String,

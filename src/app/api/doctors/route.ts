@@ -17,6 +17,10 @@ export async function GET() {
       }))
     });
   } catch (error) {
+    if (error instanceof Error && error.message === "MONGODB_URI is not configured.") {
+      return fail(new Error("Booking system is temporarily unavailable."), 503);
+    }
+
     return fail(error, 500);
   }
 }
