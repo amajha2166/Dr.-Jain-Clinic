@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --clinic-teal: #0f9d9a;
+  --clinic-ink: #10242a;
+  --clinic-muted: #587076;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 250, 250, 0.9)),
+    #ffffff;
+  color: var(--clinic-ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  background: rgba(15, 157, 154, 0.22);
+  color: #10242a;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f6fafa;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0f9d9a, #87dcd0);
+  border: 2px solid #f6fafa;
+  border-radius: 999px;
+}
+
+@media (pointer: fine) {
+  body,
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    cursor: none;
+  }
+}
+
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 24px 80px rgba(16, 36, 42, 0.12);
+}
+
+.premium-ring {
+  box-shadow:
+    0 0 0 1px rgba(15, 157, 154, 0.14),
+    0 24px 80px rgba(15, 157, 154, 0.14);
+}
+
+.form-input {
+  @apply w-full rounded-2xl border border-clinic-line bg-white/85 px-4 py-3 text-sm text-clinic-ink outline-none transition focus:border-clinic-teal focus:ring-4 focus:ring-clinic-teal/15;
+}
+
+.section-shell {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
